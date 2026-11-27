@@ -30,7 +30,7 @@ Nothing else needs to change when the host moves.
 
 ```sh
 DOMAIN="rhom.is-a.dev"              # public URL, keep fixed
-ORIGIN="thomasroquetti.github.io"   # who serves it today
+ORIGIN="troq-crypto.github.io"   # who serves it today
 HOST="github-pages"                 # human label only
 ```
 
@@ -47,17 +47,17 @@ That writes `CNAME`, `.nojekyll` and `deploy/registration.json`, and prints the 
 The site is mirrored to GitHub only to be served; Gitea stays the source of truth.
 A GitHub account is required anyway for the is-a.dev pull request.
 
-1. Create the public repo `ThomasRoquetti/portfolio` on GitHub (no README, no license).
+1. Create the public repo `troq-crypto/portfolio` on GitHub (no README, no license).
 2. Authenticate once: `gh auth login` (choose SSH or HTTPS).
 3. Push `main` to GitHub:
 
    ```sh
-   git remote add github git@github.com:ThomasRoquetti/portfolio.git
+   git remote add github git@github.com:troq-crypto/portfolio.git
    git push github main
    ```
 
 4. In GitHub: **Settings → Pages → Build and deployment → Deploy from a branch**, branch `main`, folder `/ (root)`.
-5. Open `https://thomasroquetti.github.io/portfolio/` and check the page.
+5. Open `https://troq-crypto.github.io/portfolio/` and check the page.
 6. Register the domain: fork `is-a-dev/register`, copy `deploy/registration.json` to `domains/rhom.json`, commit and open the pull request from your own account.
    The pull request body needs the live preview URL and a screenshot.
 
