@@ -29,9 +29,10 @@ tests/agent/check-deploy.sh
 Nothing else needs to change when the host moves.
 
 ```sh
-DOMAIN="rhom.is-a.dev"              # public URL, keep fixed
-ORIGIN="troq-crypto.github.io"   # who serves it today
-HOST="github-pages"                 # human label only
+DOMAIN="rhom.is-a.dev"               # public URL, keep fixed
+ORIGIN="troq-crypto.github.io"       # who serves it today
+HOST="github-pages"                  # human label only
+EMAIL="thomas.roquetti@gmail.com"    # is-a.dev requires a contact address
 ```
 
 After editing it, regenerate the files that depend on it:

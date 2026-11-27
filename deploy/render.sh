@@ -30,16 +30,20 @@ echo "  wrote CNAME"
 touch "$ROOT/.nojekyll"
 echo "  wrote .nojekyll"
 
-cat > "$ROOT/deploy/registration.json" <<JSON
-{
-  "owner": {
-    "username": "$GITHUB_USER"
-  },
-  "records": {
-    "CNAME": "$ORIGIN_CLEAN"
-  }
-}
-JSON
+JSON_FILE="$ROOT/deploy/registration.json"
+OWNER_USER="$GITHUB_USER" OWNER_EMAIL="${EMAIL:-}" CNAME_TARGET="$ORIGIN_CLEAN" \
+python3 - "$JSON_FILE" <<'PY'
+import json, os, sys
+
+owner = {"username": os.environ["OWNER_USER"]}
+if os.environ["OWNER_EMAIL"]:
+    owner["email"] = os.environ["OWNER_EMAIL"]
+
+data = {"owner": owner, "records": {"CNAME": os.environ["CNAME_TARGET"]}}
+with open(sys.argv[1], "w", encoding="utf-8") as handle:
+    json.dump(data, handle, indent=2)
+    handle.write("\n")
+PY
 echo "  wrote deploy/registration.json"
 
 cat <<MSG

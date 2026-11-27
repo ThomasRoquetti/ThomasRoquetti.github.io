@@ -2,6 +2,8 @@
 DOMAIN="rhom.is-a.dev"
 GITHUB_USER="troq-crypto"
 SITE_REPO="portfolio"
+# Contact address for the is-a.dev registration (is-a.dev requires one).
+EMAIL="thomas.roquetti@gmail.com"
 
 # Where the site is served from today.
 HOST="github-pages"
