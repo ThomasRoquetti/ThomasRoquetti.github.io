@@ -141,9 +141,38 @@ body {
 @keyframes typing { to { transform: rotate(-3deg); } }
 @keyframes steam { 0% { opacity: 0; transform: translateY(4px); } 50% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-8px); } }
 
+/* Robots illustration (construction.html) */
+.robots { display: block; width: min(420px, 100%); margin: 2rem auto 0.5rem; }
+.wall-ghost rect { fill: none; stroke: var(--muted); stroke-width: 1; opacity: 0.35; }
+.robots .lamp { fill: var(--green); stroke: none; animation: blink 1.2s steps(1) infinite; }
+.robots .eye { fill: var(--green); stroke: none; }
+.brick, .wall rect { fill: var(--green); stroke: var(--card); stroke-width: 1.5; }
+.beam { fill: var(--muted); }
+.hammer-head { fill: var(--text); }
+
+.carrier { animation: carry 3s ease-in-out infinite alternate; }
+.hammer { transform-origin: 168px 140px; animation: hammer 0.6s ease-in infinite alternate; }
+.placer { transform-origin: 298px 140px; animation: place 2s ease-in-out infinite; }
+
+/* Wall rows appear one after another and reset together */
+.row { opacity: 0; animation: 8s infinite; }
+.r1 { animation-name: row1; }
+.r2 { animation-name: row2; }
+.r3 { animation-name: row3; }
+.r4 { animation-name: row4; }
+
+@keyframes carry { from { transform: translateX(0); } to { transform: translateX(46px); } }
+@keyframes hammer { from { transform: rotate(-25deg); } to { transform: rotate(18deg); } }
+@keyframes place { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-12deg) translateY(6px); } }
+@keyframes row1 { 5%, 92% { opacity: 1; } 0%, 100% { opacity: 0; } }
+@keyframes row2 { 0%, 25% { opacity: 0; } 30%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes row3 { 0%, 48% { opacity: 0; } 53%, 92% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes row4 { 0%, 70% { opacity: 0; } 75%, 92% { opacity: 1; } 100% { opacity: 0; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
   .code line { stroke-dashoffset: 0; }
+  .row { opacity: 1; }
 }
 
 /* Mobile: drop the sidebar strip, stack everything */

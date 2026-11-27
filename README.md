@@ -4,7 +4,10 @@ Showcase from the rhom org.
 
 Personal portfolio page. Currently a "work in progress" landing page; projects from Gitea will be added later.
 
-Static site: `index.html` + `styles.css`, no build step.
+Static site, no build step:
+- `index.html` — work in progress page (engineer at a laptop)
+- `construction.html` — under construction page (three robots building a wall)
+- `styles.css` — shared styles
 
 ## Run locally
 
@@ -22,4 +25,4 @@ tests/agent/check-page.sh
 
 ## Deploy / restart
 
-Copy `index.html` and `styles.css` to any static host (nginx, Caddy, Gitea Pages). No restart needed after edits; refresh the browser.
+Copy the `.html` files and `styles.css` to any static host (nginx, Caddy, Gitea Pages). No restart needed after edits; refresh the browser.
