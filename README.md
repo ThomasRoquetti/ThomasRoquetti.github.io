@@ -1,5 +1,7 @@
 # Portfolio
 
+Showcase from the rhom org.
+
 Personal portfolio page. Currently a "work in progress" landing page; projects from Gitea will be added later.
 
 Static site: `index.html` + `styles.css`, no build step.
