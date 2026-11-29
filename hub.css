@@ -53,6 +53,14 @@ body {
   animation: rise 0.7s 0.15s ease-out both;
 }
 
+.about {
+  max-width: 40rem;
+  margin: 1.25rem auto 0;
+  line-height: 1.8;
+  animation: rise 0.7s 0.2s ease-out both;
+}
+.about strong { color: var(--green); font-weight: 600; }
+
 /* Buttons: auto-fit grid, one row on wide screens */
 .links {
   display: grid;
