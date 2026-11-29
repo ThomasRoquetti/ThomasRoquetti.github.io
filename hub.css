@@ -29,7 +29,7 @@ body {
 .banner {
   position: relative;
   padding: 2.25rem 2.5rem;
-  background: linear-gradient(115deg, #9cc874, #8bbb66, #7daf5c, #93c16d, #9cc874);
+  background: linear-gradient(115deg, #8fbb68, #7eae5b, #70a252, #86b462, #8fbb68);
   background-size: 300% 100%;
   color: var(--ink-dark);
   border-radius: 2rem;
