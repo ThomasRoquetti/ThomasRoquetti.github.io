@@ -106,6 +106,7 @@ The phone serves the same two files with nginx, so the HTML does not change:
 ```
 index.html                 page
 styles.css                 styles
+favicon.svg                browser tab icon (RT monogram)
 CNAME                      custom domain for GitHub Pages (generated)
 .nojekyll                  keep underscore paths published (generated)
 deploy/config.sh           domain + origin, the only file to edit
