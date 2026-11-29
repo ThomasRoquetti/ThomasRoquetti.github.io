@@ -10,7 +10,7 @@ Static site, no build step:
 - `construction.html` — under construction page (three robots building a wall)
 - `styles.css` — styles for the construction page
 
-Public URL: `https://rhom.is-a.dev` (once the is-a.dev pull request is merged).
+Public URL: `https://thomasroquetti.github.io/portfolio/` (custom domain `rhom.is-a.dev` is planned, not active).
 
 ## Run locally
 
@@ -33,8 +33,8 @@ tests/agent/check-deploy.sh
 Nothing else needs to change when the host moves.
 
 ```sh
-DOMAIN="rhom.is-a.dev"               # public URL, keep fixed
-ORIGIN="troq-crypto.github.io"       # who serves it today
+DOMAIN=""                           # custom domain; empty = github.io address, no CNAME
+ORIGIN="thomasroquetti.github.io"   # who serves it today
 HOST="github-pages"                  # human label only
 EMAIL="thomas.roquetti@gmail.com"    # is-a.dev requires a contact address
 ```
