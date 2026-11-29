@@ -29,7 +29,7 @@ body {
 .banner {
   position: relative;
   padding: 2.25rem 2.5rem;
-  background: linear-gradient(115deg, #8fbb68, #7eae5b, #70a252, #86b462, #8fbb68);
+  background: linear-gradient(115deg, #96cf5c, #84c34b, #73b842, #8cc954, #96cf5c);
   background-size: 300% 100%;
   color: var(--ink-dark);
   border-radius: 2rem;
@@ -204,8 +204,8 @@ body {
 @keyframes ripple { to { transform: scale(28); opacity: 0; } }
 @keyframes flow { to { background-position: 100% 0; } }
 @keyframes glow {
-  0%, 100% { box-shadow: 0 20px 60px rgb(0 0 0 / 0.45), 0 0 30px rgb(148 208 110 / 0.2); }
-  50% { box-shadow: 0 20px 60px rgb(0 0 0 / 0.45), 0 0 70px rgb(148 208 110 / 0.4); }
+  0%, 100% { box-shadow: 0 20px 60px rgb(0 0 0 / 0.45), 0 0 30px rgb(132 195 75 / 0.28); }
+  50% { box-shadow: 0 20px 60px rgb(0 0 0 / 0.45), 0 0 70px rgb(132 195 75 / 0.5); }
 }
 @keyframes sweep { 0%, 60% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
 @keyframes sway { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
