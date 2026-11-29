@@ -20,11 +20,21 @@ python -m http.server 8080   # then open http://localhost:8080
 
 Or just open `index.html` in a browser.
 
+## Link buttons
+
+Clicking a button traces a radiant green outline around it, glows, then opens
+the URL in its `data-href` attribute (new tab). No `data-href` = animation only.
+
+```html
+<button class="link" type="button" data-href="https://example.com">…</button>
+```
+
 ## Test / lint
 
 ```sh
 tests/agent/check-page.sh
 tests/agent/check-deploy.sh
+tests/agent/check-button-trace.sh   # headless Chromium; CHROMIUM_PATH overrides /usr/bin/chromium
 ```
 
 ## Configuration
