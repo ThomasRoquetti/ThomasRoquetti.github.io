@@ -246,7 +246,9 @@ body {
 .link.is-tracing .trace .ring { animation: ring-in 0.7s ease-in forwards; }
 .link.is-tracing .trace .beam { animation: comet 0.7s ease-in-out forwards; }
 .link.is-lit .trace .ring { opacity: 1; }
-.link.is-lit { animation: lit 0.5s ease-out; }
+/* Keep `rise` in the list: dropping it and re-adding it replays the entry animation
+   (button jumps 14px down and vanishes), which sticks when the link opens a new tab */
+.link.is-lit { animation: rise 0.6s ease-out both, lit 0.5s ease-out; }
 
 .foot { margin-top: 2.5rem; font-size: 0.85rem; color: var(--muted); }
 
