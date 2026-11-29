@@ -11,7 +11,7 @@ CONFIG="$ROOT/deploy/config.sh"
 # shellcheck disable=SC1090
 source "$CONFIG"
 
-for var in DOMAIN ORIGIN GITHUB_USER HOST; do
+for var in ORIGIN GITHUB_USER HOST; do
   [[ -n "${!var:-}" ]] || { echo "Empty $var in deploy/config.sh"; exit 1; }
 done
 
@@ -20,11 +20,17 @@ ORIGIN_CLEAN="${ORIGIN#*://}"
 ORIGIN_CLEAN="${ORIGIN_CLEAN%%/*}"
 LABEL="${DOMAIN%%.*}"
 
-echo "→ Domain: $DOMAIN"
+echo "→ Domain: ${DOMAIN:-none (github.io address)}"
 echo "→ Origin: $ORIGIN_CLEAN ($HOST)"
 
-printf '%s\n' "$DOMAIN" > "$ROOT/CNAME"
-echo "  wrote CNAME"
+# No DOMAIN means no custom domain, so CNAME must not exist.
+if [[ -n "${DOMAIN:-}" ]]; then
+  printf '%s\n' "$DOMAIN" > "$ROOT/CNAME"
+  echo "  wrote CNAME"
+else
+  rm -f "$ROOT/CNAME"
+  echo "  removed CNAME (no custom domain)"
+fi
 
 # .nojekyll keeps files that start with an underscore (for example _next) published.
 touch "$ROOT/.nojekyll"
@@ -45,6 +51,12 @@ with open(sys.argv[1], "w", encoding="utf-8") as handle:
     handle.write("\n")
 PY
 echo "  wrote deploy/registration.json"
+
+if [[ -z "${DOMAIN:-}" ]]; then
+  echo "
+Served at https://$ORIGIN_CLEAN/${SITE_REPO:-}/"
+  exit 0
+fi
 
 cat <<MSG
 

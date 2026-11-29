@@ -8,7 +8,7 @@ echo "→ Validating HTML"
 npx --yes html-validate@9 "$PROJECT_DIR/index.html"
 
 echo "→ Checking local assets"
-grep -oE 'href="[^":#]+\.css"' "$PROJECT_DIR/index.html" | cut -d'"' -f2 | while read -r asset; do
+grep -oE 'href="[^":#]+\.(css|svg)"' "$PROJECT_DIR/index.html" | cut -d'"' -f2 | while read -r asset; do
   test -f "$PROJECT_DIR/$asset" || { echo "Missing asset: $asset"; exit 1; }
   echo "  ok: $asset"
 done

@@ -9,8 +9,12 @@ source "$ROOT/deploy/config.sh"
 fail() { echo "✗ $1"; exit 1; }
 
 echo "→ Checking CNAME"
-[[ -f "$ROOT/CNAME" ]] || fail "CNAME is missing; run: bash deploy/render.sh"
-[[ "$(cat "$ROOT/CNAME")" == "$DOMAIN" ]] || fail "CNAME does not match DOMAIN ($DOMAIN)"
+if [[ -z "${DOMAIN:-}" ]]; then
+  [[ ! -f "$ROOT/CNAME" ]] || fail "CNAME exists but DOMAIN is empty; run: bash deploy/render.sh"
+else
+  [[ -f "$ROOT/CNAME" ]] || fail "CNAME is missing; run: bash deploy/render.sh"
+  [[ "$(cat "$ROOT/CNAME")" == "$DOMAIN" ]] || fail "CNAME does not match DOMAIN ($DOMAIN)"
+fi
 
 echo "→ Checking deploy/registration.json"
 JSON="$ROOT/deploy/registration.json"

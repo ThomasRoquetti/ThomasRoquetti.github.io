@@ -10,7 +10,7 @@ Static site, no build step:
 - `construction.html` — under construction page (three robots building a wall)
 - `styles.css` — styles for the construction page
 
-Public URL: `https://rhom.is-a.dev` (once the is-a.dev pull request is merged).
+Public URL: `https://thomasroquetti.github.io/portfolio/` (custom domain `rhom.is-a.dev` is planned, not active).
 
 ## Run locally
 
@@ -20,11 +20,21 @@ python -m http.server 8080   # then open http://localhost:8080
 
 Or just open `index.html` in a browser.
 
+## Link buttons
+
+Clicking a button traces a radiant green outline around it, glows, then opens
+the URL in its `data-href` attribute (new tab). No `data-href` = animation only.
+
+```html
+<button class="link" type="button" data-href="https://example.com">…</button>
+```
+
 ## Test / lint
 
 ```sh
 tests/agent/check-page.sh
 tests/agent/check-deploy.sh
+tests/agent/check-button-trace.sh   # headless Chromium; CHROMIUM_PATH overrides /usr/bin/chromium
 ```
 
 ## Configuration
@@ -33,8 +43,8 @@ tests/agent/check-deploy.sh
 Nothing else needs to change when the host moves.
 
 ```sh
-DOMAIN="rhom.is-a.dev"               # public URL, keep fixed
-ORIGIN="troq-crypto.github.io"       # who serves it today
+DOMAIN=""                           # custom domain; empty = github.io address, no CNAME
+ORIGIN="thomasroquetti.github.io"   # who serves it today
 HOST="github-pages"                  # human label only
 EMAIL="thomas.roquetti@gmail.com"    # is-a.dev requires a contact address
 ```
@@ -96,6 +106,7 @@ The phone serves the same two files with nginx, so the HTML does not change:
 ```
 index.html                 page
 styles.css                 styles
+favicon.svg                browser tab icon (RT monogram)
 CNAME                      custom domain for GitHub Pages (generated)
 .nojekyll                  keep underscore paths published (generated)
 deploy/config.sh           domain + origin, the only file to edit

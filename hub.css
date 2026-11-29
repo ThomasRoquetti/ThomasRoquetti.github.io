@@ -4,6 +4,7 @@
   --card: #222324;
   --green: #a8d67f;
   --green-line: #6cc04a;
+  --radiant: #39ff7a;
   --ink-dark: #2d2d2d;
   --text: #e6e6e6;
   --muted: #a3a3a3;
@@ -23,16 +24,89 @@ body {
   font-family: "Open Sans", system-ui, sans-serif;
 }
 
-.hub { width: min(960px, 100%); text-align: center; }
+.hub { width: min(960px, 100%); margin-top: 2.5rem; text-align: center; }
 
+/* Banner: bright flowing gradient, light sweep and soft glow pulse */
 .banner {
+  position: relative;
   padding: 2.25rem 2.5rem;
-  background: var(--green);
+  background: linear-gradient(115deg, #96cf5c, #84c34b, #73b842, #8cc954, #96cf5c);
+  background-size: 300% 100%;
   color: var(--ink-dark);
   border-radius: 2rem;
-  box-shadow: 0 20px 60px rgb(0 0 0 / 0.45);
-  animation: rise 0.7s ease-out both;
+  animation:
+    rise 0.7s ease-out both,
+    flow 10s ease-in-out infinite alternate,
+    glow 4s ease-in-out infinite;
 }
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.35) 50%, transparent 65%) no-repeat;
+  background-size: 300% 100%;
+  background-position: 150% 0;
+  animation: sweep 6s ease-in-out 1s infinite;
+  pointer-events: none;
+}
+
+/* Meadow on top of the banner: its top edge is the ground; inset clears the rounded corners */
+.meadow { position: absolute; left: 2rem; right: 2rem; bottom: 100%; height: 40px; pointer-events: none; }
+
+.tuft {
+  position: absolute;
+  bottom: 0;
+  width: 14px;
+  height: 11px;
+  fill: none;
+  stroke: #8fc96c;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transform-origin: bottom center;
+  animation: sway 2.6s ease-in-out infinite alternate;
+}
+.tuft:nth-child(1) { left: 12%; }
+.tuft:nth-child(2) { left: 31%; }
+.tuft:nth-child(3) { left: 50%; }
+.tuft:nth-child(4) { left: 69%; }
+.tuft:nth-child(5) { left: 88%; }
+/* Each tuft is eaten at its stop (dino: 1, 3, 5; pigeons: 2, 4); all regrow at the end of the loop */
+.tuft:nth-child(1) { animation: sway 2.6s ease-in-out infinite alternate, eaten-1 20s linear infinite; }
+.tuft:nth-child(2) { animation: sway 2.6s ease-in-out -1.3s infinite alternate, eaten-2 20s linear infinite; }
+.tuft:nth-child(3) { animation: sway 2.6s ease-in-out infinite alternate, eaten-3 20s linear infinite; }
+.tuft:nth-child(4) { animation: sway 2.6s ease-in-out -1.3s infinite alternate, eaten-4 20s linear infinite; }
+.tuft:nth-child(5) { animation: sway 2.6s ease-in-out infinite alternate, eaten-5 20s linear infinite; }
+
+/* Animals layer: each one has its own walk on the same 20s loop as the grass */
+.herd { position: absolute; inset: 0; }
+.trex, .pigeon { position: absolute; bottom: 0; shape-rendering: crispEdges; }
+
+.trex { left: 0; width: 33px; height: 30px; fill: var(--text); animation: stroll 20s linear infinite; }
+.trex .eye { fill: var(--page); animation: blink 3s steps(1) infinite; }
+.trex .legs-a { animation: run 0.24s steps(1) infinite; }
+.trex .legs-b { animation: run 0.24s steps(1) -0.12s infinite; }
+.trex .head { animation: graze 20s steps(1) infinite; }
+
+/* Pigeons: 20x16px, bob their heads while walking; scale -1 turns them around */
+.pigeon { width: 20px; height: 16px; }
+.pigeon .beak { fill: #d9a04a; }
+.pigeon .bob { animation: bob 0.5s steps(1) infinite; }
+
+.pigeon.white { fill: #f4f4f4; animation: wander-white 20s linear infinite; }
+.pigeon.white .wing { fill: #cfd3d8; }
+.pigeon.white .eye { fill: var(--page); }
+
+/* Black on a dark page: a faint light halo keeps the silhouette readable */
+.pigeon.black { fill: #0e0e0e; filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.55)); animation: wander-black 20s linear infinite; }
+.pigeon.black .wing { fill: #2e2e2e; }
+.pigeon.black .eye { fill: #f4f4f4; }
+.pigeon.black .bob { animation-delay: -0.17s; }
+
+.pigeon.outline { fill: none; stroke: var(--text); stroke-width: 0.35; animation: wander-outline 20s linear infinite; }
+.pigeon.outline .beak { fill: none; stroke: #d9a04a; }
+.pigeon.outline .eye { fill: var(--text); stroke: none; }
+.pigeon.outline .bob { animation-delay: -0.33s; }
 
 .name { font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 700; }
 
@@ -129,21 +203,98 @@ body {
 .label { font-size: 1.05rem; font-weight: 600; }
 .hint { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
 
-.ripple {
+/* Click: a radiant outline traces the border, then the button glows */
+/* .link prefix outranks the icon rule `.link svg` */
+.link .trace,
+.link:hover .trace {
   position: absolute;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
-  border-radius: 50%;
-  background: rgb(168 214 127 / 0.45);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   pointer-events: none;
-  animation: ripple 0.6s ease-out forwards;
+  transform: none;
 }
+.trace rect {
+  x: 1px;
+  y: 1px;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  rx: calc(1.25rem - 1px);
+  fill: none;
+  stroke: var(--radiant);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  filter: drop-shadow(0 0 4px var(--radiant));
+  opacity: 0;
+}
+.link.is-tracing .trace rect { animation: trace 0.7s ease-in-out forwards; }
+.link.is-lit .trace rect { stroke-dashoffset: 0; opacity: 1; }
+.link.is-lit { animation: lit 0.5s ease-out; }
 
 .foot { margin-top: 2.5rem; font-size: 0.85rem; color: var(--muted); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-@keyframes ripple { to { transform: scale(28); opacity: 0; } }
+@keyframes trace { from { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes lit {
+  50% { box-shadow: 0 0 18px 2px var(--radiant), 0 0 48px rgb(57 255 122 / 0.45), inset 0 0 18px rgb(57 255 122 / 0.25); }
+}
+@keyframes flow { to { background-position: 100% 0; } }
+@keyframes glow {
+  0%, 100% { box-shadow: 0 20px 60px rgb(0 0 0 / 0.45), 0 0 30px rgb(132 195 75 / 0.28); }
+  50% { box-shadow: 0 20px 60px rgb(0 0 0 / 0.45), 0 0 70px rgb(132 195 75 / 0.5); }
+}
+@keyframes sweep { 0%, 60% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+@keyframes sway { from { transform: rotate(-8deg); } to { transform: rotate(8deg); } }
+/* Dino: head (≈18px in) stops over tufts 1, 3 and 5 */
+@keyframes stroll {
+  0% { left: 0; opacity: 0; }
+  3% { opacity: 1; }
+  6%, 14% { left: calc(12% - 18px); }
+  36%, 44% { left: calc(50% - 18px); }
+  70%, 78% { left: calc(88% - 18px); }
+  96% { opacity: 1; }
+  100% { left: calc(100% - 33px); opacity: 0; }
+}
+/* Dino head dips and bobs at its three stops */
+@keyframes graze {
+  0%, 6%, 14%, 36%, 44%, 70%, 78%, 100% { transform: translateY(0); }
+  7%, 10%, 13%, 37%, 40%, 43%, 71%, 74%, 77% { transform: translateY(3px); }
+  8.5%, 11.5%, 38.5%, 41.5%, 72.5%, 75.5% { transform: translateY(2px); }
+}
+/* White pigeon: walks up to tuft 2, eats it, strolls right, then walks back */
+@keyframes wander-white {
+  0% { left: calc(31% - 50px); scale: 1 1; }
+  8%, 18% { left: calc(31% - 9px); scale: 1 1; }
+  40% { left: calc(31% + 30px); scale: 1 1; }
+  41%, 99% { scale: -1 1; }
+  100% { left: calc(31% - 50px); scale: -1 1; }
+}
+/* Black pigeon: comes from the right to tuft 4, eats it facing left, walks back */
+@keyframes wander-black {
+  0% { left: calc(69% + 50px); scale: -1 1; }
+  40%, 52% { left: calc(69% + 3px); scale: -1 1; }
+  53%, 99% { scale: 1 1; }
+  100% { left: calc(69% + 50px); scale: 1 1; }
+}
+/* Outlined pigeon: visits tuft 2, crosses to tuft 4, pecks next to the others, returns */
+@keyframes wander-outline {
+  0% { left: calc(45% - 10px); scale: -1 1; }
+  10%, 20% { left: calc(31% + 18px); scale: -1 1; }
+  21% { scale: 1 1; }
+  45%, 55% { left: calc(69% - 32px); scale: 1 1; }
+  56%, 99% { scale: -1 1; }
+  100% { left: calc(45% - 10px); scale: -1 1; }
+}
+@keyframes bob { 50% { transform: translate(1px, 1px); } }
+@keyframes run { 50% { opacity: 0; } }
+@keyframes eaten-1 { 0%, 7% { scale: 1; opacity: 1; } 13%, 98% { scale: 0; opacity: 0; } 100% { scale: 1; opacity: 1; } }
+@keyframes eaten-2 { 0%, 9% { scale: 1; opacity: 1; } 17%, 98% { scale: 0; opacity: 0; } 100% { scale: 1; opacity: 1; } }
+@keyframes eaten-3 { 0%, 37% { scale: 1; opacity: 1; } 43%, 98% { scale: 0; opacity: 0; } 100% { scale: 1; opacity: 1; } }
+@keyframes eaten-4 { 0%, 41% { scale: 1; opacity: 1; } 51%, 98% { scale: 0; opacity: 0; } 100% { scale: 1; opacity: 1; } }
+@keyframes eaten-5 { 0%, 71% { scale: 1; opacity: 1; } 77%, 98% { scale: 0; opacity: 0; } 100% { scale: 1; opacity: 1; } }
+@keyframes blink { 0%, 92% { opacity: 1; } 94% { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
