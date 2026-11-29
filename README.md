@@ -8,7 +8,7 @@ Static site, no build step:
 - `index.html` — landing hub with five buttons: Curriculum, Portfolio, GitHub, Bots, LinkedIn (Portfolio, GitHub, Bots, LinkedIn wired; Curriculum has no target yet)
 - `hub.css` — styles for the landing hub
 - `construction.html` — under construction page (three robots building a wall)
-- `styles.css` — styles for the construction page
+- `styles.css` — construction page extras (robots scene); the rest comes from `hub.css`
 
 Public URL: `https://thomasroquetti.github.io/` (custom domain `rhom.is-a.dev` is planned, not active).
 

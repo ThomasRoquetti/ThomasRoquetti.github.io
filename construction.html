@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -9,78 +9,77 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="hub.css">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="card">
-    <span class="sidebar-bg" aria-hidden="true"></span>
-
+  <main class="hub">
     <header class="banner">
       <h1 class="name">Thomas Roquetti</h1>
       <span class="divider"></span>
       <p class="role">Senior AI Engineer</p>
     </header>
 
-    <section class="content">
-      <span class="pill">Portfolio</span>
+    <p class="tagline">LLM engineering · NLP &amp; NLU · Speech &amp; Translation · Vision · AI agents</p>
 
-      <!-- Animated illustration: three robots building a brick wall -->
-      <svg class="robots" viewBox="0 80 360 116" role="img" aria-label="Three robots building a wall">
-        <defs>
-          <g id="robot" class="stroke">
-            <line x1="0" y1="104" x2="0" y2="94" />
-            <circle class="lamp" cx="0" cy="90" r="3.5" />
-            <rect x="-14" y="104" width="28" height="22" rx="4" />
-            <circle class="eye" cx="-6" cy="115" r="2.5" />
-            <circle class="eye" cx="6" cy="115" r="2.5" />
-            <rect x="-18" y="130" width="36" height="40" rx="3" />
-            <line x1="-8" y1="150" x2="8" y2="150" />
-            <line x1="-10" y1="170" x2="-10" y2="188" />
-            <line x1="10" y1="170" x2="10" y2="188" />
-            <line x1="-16" y1="188" x2="-4" y2="188" />
-            <line x1="4" y1="188" x2="16" y2="188" />
-          </g>
-        </defs>
-
-        <line class="stroke" x1="10" y1="190" x2="350" y2="190" />
-
-        <!-- robot 1: carries a brick back and forth -->
-        <g class="carrier">
-          <use href="#robot" x="50" />
-          <g class="stroke"><path d="M68 140 l14 4" /><path d="M32 140 l-6 14" /></g>
-          <rect class="brick" x="80" y="137" width="18" height="9" />
+    <section class="stage">
+    <!-- Animated illustration: three robots building a brick wall -->
+    <svg class="robots" viewBox="0 80 360 116" role="img" aria-label="Three robots building a wall">
+      <defs>
+        <g id="robot" class="stroke">
+          <line x1="0" y1="104" x2="0" y2="94" />
+          <circle class="lamp" cx="0" cy="90" r="3.5" />
+          <rect x="-14" y="104" width="28" height="22" rx="4" />
+          <circle class="eye" cx="-6" cy="115" r="2.5" />
+          <circle class="eye" cx="6" cy="115" r="2.5" />
+          <rect x="-18" y="130" width="36" height="40" rx="3" />
+          <line x1="-8" y1="150" x2="8" y2="150" />
+          <line x1="-10" y1="170" x2="-10" y2="188" />
+          <line x1="10" y1="170" x2="10" y2="188" />
+          <line x1="-16" y1="188" x2="-4" y2="188" />
+          <line x1="4" y1="188" x2="16" y2="188" />
         </g>
+      </defs>
 
-        <!-- robot 2: hammers a beam -->
-        <use href="#robot" x="150" />
-        <g class="hammer stroke">
-          <path d="M168 140 l14 -10 l6 -12" />
-          <rect class="hammer-head" x="182" y="110" width="14" height="8" rx="1" />
-        </g>
-        <rect class="beam" x="172" y="180" width="26" height="8" />
+      <line class="stroke" x1="10" y1="190" x2="350" y2="190" />
 
-        <!-- the wall: dashed outline of the goal, rows filling in -->
-        <g class="wall-ghost" aria-hidden="true">
-          <g class="ghost-row r1"><rect x="214" y="180" width="20" height="10" /><rect x="236" y="180" width="20" height="10" /><rect x="258" y="180" width="20" height="10" /></g>
-          <g class="ghost-row r2"><rect x="225" y="169" width="20" height="10" /><rect x="247" y="169" width="20" height="10" /></g>
-          <g class="ghost-row r3"><rect x="214" y="158" width="20" height="10" /><rect x="236" y="158" width="20" height="10" /><rect x="258" y="158" width="20" height="10" /></g>
-          <g class="ghost-row r4"><rect x="225" y="147" width="20" height="10" /><rect x="247" y="147" width="20" height="10" /></g>
-        </g>
-        <g class="wall">
-          <g class="row r1"><rect x="214" y="180" width="20" height="10" /><rect x="236" y="180" width="20" height="10" /><rect x="258" y="180" width="20" height="10" /></g>
-          <g class="row r2"><rect x="225" y="169" width="20" height="10" /><rect x="247" y="169" width="20" height="10" /></g>
-          <g class="row r3"><rect x="214" y="158" width="20" height="10" /><rect x="236" y="158" width="20" height="10" /><rect x="258" y="158" width="20" height="10" /></g>
-          <g class="row r4"><rect x="225" y="147" width="20" height="10" /><rect x="247" y="147" width="20" height="10" /></g>
-        </g>
+      <!-- robot 1: carries a brick back and forth -->
+      <g class="carrier">
+        <use href="#robot" x="50" />
+        <g class="stroke"><path d="M68 140 l14 4" /><path d="M32 140 l-6 14" /></g>
+        <rect class="brick" x="80" y="137" width="18" height="9" />
+      </g>
 
-        <!-- robot 3: places bricks on top of the wall -->
-        <use href="#robot" x="316" />
-        <g class="placer">
-          <path class="stroke" d="M298 140 l-14 -6" />
-          <rect class="brick" x="268" y="128" width="18" height="9" />
-        </g>
-        <path class="stroke" d="M334 140 l6 14" />
-      </svg>
+      <!-- robot 2: hammers a beam -->
+      <use href="#robot" x="150" />
+      <g class="hammer stroke">
+        <path d="M168 140 l14 -10 l6 -12" />
+        <rect class="hammer-head" x="182" y="110" width="14" height="8" rx="1" />
+      </g>
+      <rect class="beam" x="172" y="180" width="26" height="8" />
+
+      <!-- the wall: dashed outline of the goal, rows filling in -->
+      <g class="wall-ghost" aria-hidden="true">
+        <g class="ghost-row r1"><rect x="214" y="180" width="20" height="10" /><rect x="236" y="180" width="20" height="10" /><rect x="258" y="180" width="20" height="10" /></g>
+        <g class="ghost-row r2"><rect x="225" y="169" width="20" height="10" /><rect x="247" y="169" width="20" height="10" /></g>
+        <g class="ghost-row r3"><rect x="214" y="158" width="20" height="10" /><rect x="236" y="158" width="20" height="10" /><rect x="258" y="158" width="20" height="10" /></g>
+        <g class="ghost-row r4"><rect x="225" y="147" width="20" height="10" /><rect x="247" y="147" width="20" height="10" /></g>
+      </g>
+      <g class="wall">
+        <g class="row r1"><rect x="214" y="180" width="20" height="10" /><rect x="236" y="180" width="20" height="10" /><rect x="258" y="180" width="20" height="10" /></g>
+        <g class="row r2"><rect x="225" y="169" width="20" height="10" /><rect x="247" y="169" width="20" height="10" /></g>
+        <g class="row r3"><rect x="214" y="158" width="20" height="10" /><rect x="236" y="158" width="20" height="10" /><rect x="258" y="158" width="20" height="10" /></g>
+        <g class="row r4"><rect x="225" y="147" width="20" height="10" /><rect x="247" y="147" width="20" height="10" /></g>
+      </g>
+
+      <!-- robot 3: places bricks on top of the wall -->
+      <use href="#robot" x="316" />
+      <g class="placer">
+        <path class="stroke" d="M298 140 l-14 -6" />
+        <rect class="brick" x="268" y="128" width="18" height="9" />
+      </g>
+      <path class="stroke" d="M334 140 l6 14" />
+    </svg>
 
       <h2 class="title">Under construction</h2>
       <p class="lead">
@@ -90,23 +89,20 @@
       <p class="tbd">TBD</p>
     </section>
 
-    <aside class="sidebar">
-      <h3 class="side-title">Contact</h3>
-      <a href="mailto:thomas.roquetti@gmail.com">thomas.roquetti@gmail.com</a>
-      <p>
-        <a href="https://github.com/ThomasRoquetti" target="_blank" rel="noopener">github.com/ThomasRoquetti</a>
-      </p>
-      <p>Campinas, SP, Brazil</p>
+    <nav class="links" aria-label="Profile links">
+      <a class="link" href="index.html">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8 M5 10v10h14V10 M10 20v-6h4v6"/></svg>
+        <span class="label">Home</span>
+        <span class="hint">Back to start</span>
+      </a>
+      <a class="link" href="https://github.com/ThomasRoquetti" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 18l-6-6 6-6 M16 6l6 6-6 6 M14 4l-4 16"/></svg>
+        <span class="label">GitHub</span>
+        <span class="hint">Code</span>
+      </a>
+    </nav>
 
-      <h3 class="side-title">Focus</h3>
-      <p>LLM Engineering</p>
-      <p>Speech AI</p>
-      <p>Machine Translation</p>
-      <p>AI Agents</p>
-
-      <h3 class="side-title">Status</h3>
-      <p>Robots at work</p>
-    </aside>
+    <footer class="foot">Campinas, Brazil · relocating to Punta Arenas, Chile</footer>
   </main>
 </body>
 </html>

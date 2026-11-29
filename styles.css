@@ -1,150 +1,24 @@
-/* Palette taken from the CV: charcoal sidebar, soft green banner and pills */
-:root {
-  --page: #18191a;
-  --card: #222324;
-  --sidebar: #2d2d2d;
-  --green: #a8d67f;
-  --green-line: #6cc04a;
-  --ink-dark: #2d2d2d;
-  --text: #e6e6e6;
-  --muted: #a3a3a3;
-}
-
-* { box-sizing: border-box; margin: 0; }
-
-body {
-  min-height: 100vh;
-  display: grid;
-  place-items: center;
-  padding: 2rem 1rem;
-  background: var(--page);
-  color: var(--text);
-  font-family: "Open Sans", system-ui, sans-serif;
-}
-
-/* Layout: dark sidebar column on the left, banner overlapping it, like the CV */
-.card {
-  position: relative;
-  display: grid;
-  grid-template-columns: 28% 1fr;
-  width: min(820px, 100%);
+/* Construction page: reuses hub.css (palette, banner, buttons); only the robots scene lives here */
+.stage {
+  margin-top: 2.5rem;
+  padding: 1.5rem 1.5rem 2.25rem;
   background: var(--card);
-  border-radius: 4px;
-  box-shadow: 0 20px 60px rgb(0 0 0 / 0.45);
-  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.06);
+  border-radius: 1.25rem;
+  animation: rise 0.6s 0.25s ease-out both;
 }
+.stage .title { margin-top: 0.5rem; font-size: 1.4rem; font-weight: 600; letter-spacing: 0.02em; }
+.stage .lead { margin: 0.75rem auto 0; max-width: 32rem; color: var(--muted); line-height: 1.7; }
+.stage .tbd { margin-top: 1.5rem; color: var(--green-line); font-weight: 700; letter-spacing: 0.35em; }
 
-.sidebar-bg {
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 28%;
-  background: var(--sidebar);
-}
-
-.sidebar {
-  position: relative;
-  grid-column: 1;
-  grid-row: 2;
-  padding: 2.5rem 1.25rem 2rem 1.75rem;
-  font-size: 0.85rem;
-  line-height: 1.9;
-  color: var(--text);
-}
-.sidebar a { color: var(--text); text-decoration: none; word-break: break-all; }
-.sidebar a:hover { color: var(--green); }
-
-.side-title {
-  margin-top: 1.5rem;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--green-line);
-  color: var(--green-line);
-  font-size: 0.85rem;
-  font-weight: 400;
-  text-transform: uppercase;
-}
-.side-title:first-child { margin-top: 0; }
-
-.banner {
-  position: relative;
-  grid-column: 1 / -1;
-  margin: 3rem 2rem 0 8%;
-  padding: 2.25rem 2.5rem;
-  background: var(--green);
-  color: var(--ink-dark);
-  border-radius: 2rem;
-  text-align: center;
-}
-
-.name { font-size: clamp(1.8rem, 5vw, 2.6rem); font-weight: 700; }
-
-.divider {
-  display: block;
-  width: 9rem;
-  height: 2px;
-  margin: 0.6rem auto;
-  background: var(--ink-dark);
-}
-
-.role { font-size: 1.15rem; }
-
-.content {
-  position: relative;
-  grid-column: 2;
-  grid-row: 2;
-  padding: 2.5rem 2.5rem 3rem;
-  text-align: center;
-}
-
-.pill {
-  display: inline-block;
-  padding: 0.15rem 1rem;
-  background: var(--green);
-  color: var(--ink-dark);
-  border-radius: 999px;
-  font-size: 0.95rem;
-}
-
-.title {
-  margin-top: 0.5rem;
-  font-size: 1.4rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.lead { margin: 0.75rem auto 0; max-width: 32rem; color: var(--muted); line-height: 1.7; }
-
-.tbd {
-  margin-top: 1.5rem;
-  color: var(--green-line);
-  font-weight: 700;
-  letter-spacing: 0.35em;
-}
-
-/* Illustration */
-.worker { display: block; width: min(320px, 100%); margin: 1.5rem auto 0; }
+a.link { text-decoration: none; }
+.links { grid-template-columns: repeat(2, minmax(160px, 220px)); justify-content: center; }
 .stroke { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.hair { fill: var(--text); }
-.code line { stroke: var(--green); stroke-width: 4; stroke-linecap: round; }
-.cursor { fill: var(--green); animation: blink 1s steps(1) infinite; }
-
-/* Lines "typed" one after another, then the loop restarts */
-.code line { stroke-dasharray: 60; stroke-dashoffset: 60; animation: type 4.5s ease-out infinite; }
-.code .l2 { animation-delay: 0.8s; }
-.code .l3 { animation-delay: 1.6s; }
-
-.arm { transform-origin: 146px 132px; animation: typing 0.35s ease-in-out infinite alternate; }
-.steam { opacity: 0; animation: steam 2.4s ease-in-out infinite; }
-.steam.s2 { animation-delay: 1.2s; }
-
-@keyframes type { 0% { stroke-dashoffset: 60; } 30%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; opacity: 0; } }
-@keyframes blink { 50% { opacity: 0; } }
-@keyframes typing { to { transform: rotate(-3deg); } }
-@keyframes steam { 0% { opacity: 0; transform: translateY(4px); } 50% { opacity: 0.8; } 100% { opacity: 0; transform: translateY(-8px); } }
 
 /* Robots illustration (construction.html) */
 .robots { display: block; width: min(420px, 100%); margin: 2rem auto 0.5rem; }
 .wall-ghost rect { fill: none; stroke: var(--muted); stroke-width: 1; opacity: 0.35; }
-.robots .lamp { fill: var(--green); stroke: none; animation: blink 1.2s steps(1) infinite; }
+.robots .lamp { fill: var(--green); stroke: none; animation: lamp-blink 1.2s steps(1) infinite; }
 .robots .eye { fill: var(--green); stroke: none; }
 .brick, .wall rect { fill: var(--green); stroke: var(--card); stroke-width: 1.5; }
 .beam { fill: var(--muted); }
@@ -169,17 +43,12 @@ body {
 @keyframes row3 { 0%, 48% { opacity: 0; } 53%, 92% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes row4 { 0%, 70% { opacity: 0; } 75%, 92% { opacity: 1; } 100% { opacity: 0; } }
 
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; }
-  .code line { stroke-dashoffset: 0; }
   .row { opacity: 1; }
 }
 
-/* Mobile: drop the sidebar strip, stack everything */
 @media (max-width: 600px) {
-  .card { grid-template-columns: 1fr; }
-  .sidebar-bg { display: none; }
-  .banner { margin: 1.5rem 1rem 0; padding: 1.75rem 1.25rem; }
-  .content { grid-column: 1; padding: 2rem 1.25rem 1rem; }
-  .sidebar { grid-column: 1; grid-row: 3; background: var(--sidebar); }
+  .stage { padding: 1rem 1rem 1.75rem; }
+  .links { grid-template-columns: 1fr 1fr; }
 }
