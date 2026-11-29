@@ -9,7 +9,7 @@ Static site, no build step:
 - `hub.css` — styles for the landing hub
 - `construction.html` — under construction page (three robots building a wall)
 - `styles.css` — construction page extras (robots scene); the rest comes from `hub.css`
-- `curriculum-thomas-roquetti.pdf` — CV, downloaded by the Curriculum button
+- `curriculum-thomas-roquetti.pdf` — CV, opened by the Curriculum button in the browser PDF viewer
 
 Public URL: `https://thomasroquetti.github.io/` (custom domain `rhom.is-a.dev` is planned, not active).
 

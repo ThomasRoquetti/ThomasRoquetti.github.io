@@ -122,7 +122,7 @@
 
     <!-- Set data-href on each button to make it open a link after the animation -->
     <nav class="links" aria-label="Profile links">
-      <button class="link" type="button" data-href="curriculum-thomas-roquetti.pdf" data-download>
+      <button class="link" type="button" data-href="curriculum-thomas-roquetti.pdf">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z M14 3v5h5 M10 13h6 M10 17h6"/></svg>
         <span class="label">Curriculum</span>
         <span class="hint">Download PDF</span>
@@ -159,10 +159,7 @@
     const openTarget = (link) => {
       const href = link.dataset.href;
       if (!href) return;
-      if (!("download" in link.dataset)) return window.open(href, "_blank", "noopener");
-      // Anchor with download attribute saves the file instead of opening it.
-      const anchor = Object.assign(document.createElement("a"), { href, download: "" });
-      anchor.click();
+      window.open(href, "_blank", "noopener");
     };
 
     // Trace the outline, glow, then open the link.
