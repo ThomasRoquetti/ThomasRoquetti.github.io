@@ -10,7 +10,7 @@ Static site, no build step:
 - `construction.html` — under construction page (three robots building a wall)
 - `styles.css` — styles for the construction page
 
-Public URL: `https://thomasroquetti.github.io/portfolio/` (custom domain `rhom.is-a.dev` is planned, not active).
+Public URL: `https://thomasroquetti.github.io/` (custom domain `rhom.is-a.dev` is planned, not active).
 
 ## Run locally
 
@@ -62,17 +62,17 @@ That writes `CNAME`, `.nojekyll` and `deploy/registration.json`, and prints the 
 The site is mirrored to GitHub only to be served; Gitea stays the source of truth.
 A GitHub account is required anyway for the is-a.dev pull request.
 
-1. Create the public repo `troq-crypto/portfolio` on GitHub (no README, no license).
+1. Create the public repo `ThomasRoquetti/ThomasRoquetti.github.io` on GitHub (no README, no license). The `<user>.github.io` name makes Pages serve it at the root URL.
 2. Authenticate once: `gh auth login` (choose SSH or HTTPS).
 3. Push `main` to GitHub:
 
    ```sh
-   git remote add github git@github.com:troq-crypto/portfolio.git
+   git remote add github git@github.com:ThomasRoquetti/ThomasRoquetti.github.io.git
    git push github main
    ```
 
 4. In GitHub: **Settings → Pages → Build and deployment → Deploy from a branch**, branch `main`, folder `/ (root)`.
-5. Open `https://troq-crypto.github.io/portfolio/` and check the page.
+5. Open `https://thomasroquetti.github.io/` and check the page.
 6. Register the domain: fork `is-a-dev/register`, copy `deploy/registration.json` to `domains/rhom.json`, commit and open the pull request from your own account.
    The pull request body needs the live preview URL and a screenshot.
 

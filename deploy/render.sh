@@ -54,7 +54,7 @@ echo "  wrote deploy/registration.json"
 
 if [[ -z "${DOMAIN:-}" ]]; then
   echo "
-Served at https://$ORIGIN_CLEAN/${SITE_REPO:-}/"
+Served at https://$ORIGIN_CLEAN/"
   exit 0
 fi
 
