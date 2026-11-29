@@ -115,7 +115,7 @@ body {
 
 /* Cat: creeps up, pounces at tuft 2 then tuft 4; pigeons ignore it and only hop when it leaps */
 /* Black cat on a dark page: faint light halo, like the black pigeon */
-.cat { width: 24px; height: 18px; fill: #0e0e0e; filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.55)); animation: cat-path 20s linear infinite, cat-leap 20s ease-out infinite; }
+.cat { width: 28px; height: 21px; fill: #0e0e0e; filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.55)); animation: cat-path 20s linear infinite, cat-leap 20s ease-out infinite; }
 .cat .eye { fill: #4dff6a; }
 .cat .legs-a { animation: run 0.3s steps(1) infinite; }
 .cat .legs-b { animation: run 0.3s steps(1) -0.15s infinite; }
