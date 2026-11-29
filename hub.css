@@ -68,7 +68,8 @@ body {
 .tuft:nth-child(even) { animation-delay: -1.3s; }
 .tuft:nth-child(1) { left: 12%; }
 .tuft:nth-child(2) { left: 31%; }
-.tuft:nth-child(3) { left: 50%; }
+/* Middle tuft sits under the dino's grazing spot: eaten, then regrows off-screen */
+.tuft:nth-child(3) { left: 50%; animation: sway 2.6s ease-in-out infinite alternate, eaten 20s linear infinite; }
 .tuft:nth-child(4) { left: 69%; }
 .tuft:nth-child(5) { left: 88%; }
 
@@ -223,6 +224,11 @@ body {
   45%, 49%, 53%, 57% { transform: translateY(2px); }
 }
 @keyframes run { 50% { opacity: 0; } }
+@keyframes eaten {
+  0%, 44% { scale: 1; opacity: 1; }
+  56%, 97% { scale: 0; opacity: 0; }
+  100% { scale: 1; opacity: 1; }
+}
 @keyframes blink { 0%, 92% { opacity: 1; } 94% { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
