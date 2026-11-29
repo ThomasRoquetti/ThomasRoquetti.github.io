@@ -9,6 +9,7 @@ Static site, no build step:
 - `hub.css` — styles for the landing hub
 - `construction.html` — under construction page (three robots building a wall)
 - `styles.css` — construction page extras (robots scene); the rest comes from `hub.css`
+- `curriculum-thomas-roquetti.pdf` — CV, downloaded by the Curriculum button
 
 Public URL: `https://thomasroquetti.github.io/` (custom domain `rhom.is-a.dev` is planned, not active).
 
@@ -106,6 +107,7 @@ The phone serves the same two files with nginx, so the HTML does not change:
 ```
 index.html                 page
 styles.css                 styles
+curriculum-thomas-roquetti.pdf   CV served by the Curriculum button
 favicon.svg                browser tab icon (RT monogram)
 CNAME                      custom domain for GitHub Pages (generated)
 .nojekyll                  keep underscore paths published (generated)
