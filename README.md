@@ -5,9 +5,10 @@ Showcase from the rhom org.
 Personal portfolio page. Currently a "work in progress" landing page; projects from Gitea will be added later.
 
 Static site, no build step:
-- `index.html` — work in progress page (engineer at a laptop)
+- `index.html` — landing hub with five buttons: Curriculum, Portfolio, GitHub, Bots, LinkedIn (no targets yet)
+- `hub.css` — styles for the landing hub
 - `construction.html` — under construction page (three robots building a wall)
-- `styles.css` — shared styles
+- `styles.css` — styles for the construction page
 
 Public URL: `https://rhom.is-a.dev` (once the is-a.dev pull request is merged).
 
