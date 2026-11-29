@@ -5,7 +5,7 @@ Showcase from the rhom org.
 Personal portfolio page. Currently a "work in progress" landing page; projects from Gitea will be added later.
 
 Static site, no build step:
-- `index.html` — landing hub with five buttons: Curriculum, Portfolio, GitHub, Bots, LinkedIn (Portfolio, GitHub, Bots, LinkedIn wired; Curriculum has no target yet)
+- `index.html` — landing hub with five buttons: Curriculum, Portfolio, GitHub, Bots, LinkedIn
 - `hub.css` — styles for the landing hub
 - `construction.html` — under construction page (three robots building a wall)
 - `styles.css` — construction page extras (robots scene); the rest comes from `hub.css`
