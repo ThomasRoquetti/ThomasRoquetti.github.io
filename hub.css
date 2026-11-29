@@ -71,7 +71,7 @@ body {
 .tuft:nth-child(3) { left: 50%; }
 .tuft:nth-child(4) { left: 69%; }
 .tuft:nth-child(5) { left: 88%; }
-/* Each tuft is eaten at its stop (dino: 1, 3, 5; pigeons: 2, 4); all regrow at the end of the loop */
+/* Each tuft is eaten at its stop (dino: 1, 3, 5; pigeons: 2, 4) and regrows a few seconds after the eater leaves */
 .tuft:nth-child(1) { animation: sway 2.6s ease-in-out infinite alternate, eaten-1 20s linear infinite; }
 .tuft:nth-child(2) { animation: sway 2.6s ease-in-out -1.3s infinite alternate, eaten-2 20s linear infinite; }
 .tuft:nth-child(3) { animation: sway 2.6s ease-in-out infinite alternate, eaten-3 20s linear infinite; }
@@ -88,18 +88,23 @@ body {
 .trex .legs-b { animation: run 0.24s steps(1) -0.12s infinite; }
 .trex .head { animation: graze 20s steps(1) infinite; }
 
-/* Pigeons: 20x16px, bob their heads while walking; scale -1 turns them around */
-.pigeon { width: 20px; height: 16px; }
+/* Pigeons: 20px wide (22px tall incl. raised-wing room), bob their heads; scale -1 turns them around */
+.pigeon { width: 20px; height: 22px; }
+/* Every few seconds the wing pops up twice, like a quick flap */
+.pigeon .wing-open { opacity: 0; animation: flap 4s steps(1) infinite; }
+.pigeon .wing { animation: fold 4s steps(1) infinite; }
+.pigeon.black .wing-open, .pigeon.black .wing { animation-delay: -1.4s; }
+.pigeon.outline .wing-open, .pigeon.outline .wing { animation-delay: -2.7s; }
 .pigeon .beak { fill: #d9a04a; }
 .pigeon .bob { animation: bob 0.5s steps(1) infinite; }
 
 .pigeon.white { fill: #f4f4f4; animation: wander-white 20s linear infinite; }
-.pigeon.white .wing { fill: #cfd3d8; }
+.pigeon.white .wing, .pigeon.white .wing-open { fill: #cfd3d8; }
 .pigeon.white .eye { fill: var(--page); }
 
 /* Black on a dark page: a faint light halo keeps the silhouette readable */
 .pigeon.black { fill: #0e0e0e; filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.55)); animation: wander-black 20s linear infinite; }
-.pigeon.black .wing { fill: #2e2e2e; }
+.pigeon.black .wing, .pigeon.black .wing-open { fill: #2e2e2e; }
 .pigeon.black .eye { fill: #f4f4f4; }
 .pigeon.black .bob { animation-delay: -0.17s; }
 
@@ -287,13 +292,15 @@ body {
   56%, 99% { scale: -1 1; }
   100% { left: calc(45% - 10px); scale: -1 1; }
 }
+@keyframes flap { 0% { opacity: 0; } 80% { opacity: 1; } 85% { opacity: 0; } 90% { opacity: 1; } 95% { opacity: 0; } }
+@keyframes fold { 0% { opacity: 1; } 80% { opacity: 0; } 85% { opacity: 1; } 90% { opacity: 0; } 95% { opacity: 1; } }
 @keyframes bob { 50% { transform: translate(1px, 1px); } }
 @keyframes run { 50% { opacity: 0; } }
-@keyframes eaten-1 { 0%, 7% { scale: 1; opacity: 1; } 13%, 98% { scale: 0; opacity: 0; } 100% { scale: 1; opacity: 1; } }
-@keyframes eaten-2 { 0%, 9% { scale: 1; opacity: 1; } 17%, 98% { scale: 0; opacity: 0; } 100% { scale: 1; opacity: 1; } }
-@keyframes eaten-3 { 0%, 37% { scale: 1; opacity: 1; } 43%, 98% { scale: 0; opacity: 0; } 100% { scale: 1; opacity: 1; } }
-@keyframes eaten-4 { 0%, 41% { scale: 1; opacity: 1; } 51%, 98% { scale: 0; opacity: 0; } 100% { scale: 1; opacity: 1; } }
-@keyframes eaten-5 { 0%, 71% { scale: 1; opacity: 1; } 77%, 98% { scale: 0; opacity: 0; } 100% { scale: 1; opacity: 1; } }
+@keyframes eaten-1 { 0%, 7%, 31%, 100% { scale: 1; opacity: 1; } 13%, 25% { scale: 0; opacity: 0; } }
+@keyframes eaten-2 { 0%, 9%, 36%, 100% { scale: 1; opacity: 1; } 17%, 30% { scale: 0; opacity: 0; } }
+@keyframes eaten-3 { 0%, 37%, 61%, 100% { scale: 1; opacity: 1; } 43%, 55% { scale: 0; opacity: 0; } }
+@keyframes eaten-4 { 0%, 41%, 71%, 100% { scale: 1; opacity: 1; } 51%, 65% { scale: 0; opacity: 0; } }
+@keyframes eaten-5 { 0%, 71%, 94%, 100% { scale: 1; opacity: 1; } 77%, 88% { scale: 0; opacity: 0; } }
 @keyframes blink { 0%, 92% { opacity: 1; } 94% { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
