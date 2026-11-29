@@ -80,7 +80,7 @@ body {
 
 /* Animals layer: each one has its own walk on the same 20s loop as the grass */
 .herd { position: absolute; inset: 0; }
-.trex, .pigeon { position: absolute; bottom: 0; shape-rendering: crispEdges; }
+.trex, .pigeon, .cat { position: absolute; bottom: 0; shape-rendering: crispEdges; }
 
 .trex { left: 0; width: 33px; height: 30px; fill: var(--text); animation: stroll 20s linear infinite; }
 .trex .eye { fill: var(--page); animation: blink 3s steps(1) infinite; }
@@ -98,20 +98,26 @@ body {
 .pigeon .beak { fill: #d9a04a; }
 .pigeon .bob { animation: bob 0.5s steps(1) infinite; }
 
-.pigeon.white { fill: #f4f4f4; animation: wander-white 20s linear infinite; }
+.pigeon.white { fill: #f4f4f4; animation: wander-white 20s linear infinite, dodge-first 20s ease-out infinite; }
 .pigeon.white .wing, .pigeon.white .wing-open { fill: #cfd3d8; }
 .pigeon.white .eye { fill: var(--page); }
 
 /* Black on a dark page: a faint light halo keeps the silhouette readable */
-.pigeon.black { fill: #0e0e0e; filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.55)); animation: wander-black 20s linear infinite; }
+.pigeon.black { fill: #0e0e0e; filter: drop-shadow(0 0 1px rgb(255 255 255 / 0.55)); animation: wander-black 20s linear infinite, dodge-second 20s ease-out infinite; }
 .pigeon.black .wing, .pigeon.black .wing-open { fill: #2e2e2e; }
 .pigeon.black .eye { fill: #f4f4f4; }
 .pigeon.black .bob { animation-delay: -0.17s; }
 
-.pigeon.outline { fill: none; stroke: var(--text); stroke-width: 0.35; animation: wander-outline 20s linear infinite; }
+.pigeon.outline { fill: none; stroke: var(--text); stroke-width: 0.35; animation: wander-outline 20s linear infinite, dodge-both 20s ease-out infinite; }
 .pigeon.outline .beak { fill: none; stroke: #d9a04a; }
 .pigeon.outline .eye { fill: var(--text); stroke: none; }
 .pigeon.outline .bob { animation-delay: -0.33s; }
+
+/* Cat: creeps up, pounces at tuft 2 then tuft 4; pigeons ignore it and only hop when it leaps */
+.cat { width: 24px; height: 17px; fill: #e8913a; animation: cat-path 20s linear infinite, cat-leap 20s ease-out infinite; }
+.cat .eye { fill: #c6e36b; }
+.cat .legs-a { animation: run 0.3s steps(1) infinite; }
+.cat .legs-b { animation: run 0.3s steps(1) -0.15s infinite; }
 
 .name { font-size: clamp(1.7rem, 5vw, 2.6rem); font-weight: 700; }
 
@@ -298,6 +304,29 @@ body {
 }
 @keyframes flap { 0% { opacity: 0; } 80% { opacity: 1; } 85% { opacity: 0; } 90% { opacity: 1; } 95% { opacity: 0; } }
 @keyframes fold { 0% { opacity: 1; } 80% { opacity: 0; } 85% { opacity: 1; } 90% { opacity: 0; } 95% { opacity: 1; } }
+/* Cat path: creep left, pounce (15%), sit, cross to tuft 4, creep, pounce (49%), walk back */
+@keyframes cat-path {
+  0% { left: calc(31% + 60px); scale: -1 1; }
+  13% { left: calc(31% + 28px); }
+  15%, 22% { left: calc(31% - 4px); scale: -1 1; }
+  23% { scale: 1 1; }
+  40% { left: calc(69% - 70px); }
+  47% { left: calc(69% - 52px); }
+  49%, 56% { left: calc(69% - 22px); scale: 1 1; }
+  57%, 100% { scale: -1 1; }
+  100% { left: calc(31% + 60px); }
+}
+@keyframes cat-leap {
+  0%, 13%, 15%, 47%, 49%, 100% { translate: 0 0; }
+  14%, 48% { translate: 0 -10px; }
+}
+/* Pigeons hop as the cat lands, then carry on as if nothing happened */
+@keyframes dodge-first { 0%, 14%, 16.5%, 100% { translate: 0 0; } 15% { translate: 0 -14px; } }
+@keyframes dodge-second { 0%, 48%, 50.5%, 100% { translate: 0 0; } 49% { translate: 0 -14px; } }
+@keyframes dodge-both {
+  0%, 14%, 16.5%, 48%, 50.5%, 100% { translate: 0 0; }
+  15%, 49% { translate: 0 -14px; }
+}
 @keyframes bob { 50% { transform: translate(1px, 1px); } }
 @keyframes run { 50% { opacity: 0; } }
 @keyframes eaten-1 { 0%, 7%, 31%, 100% { scale: 1; opacity: 1; } 13%, 25% { scale: 0; opacity: 0; } }
