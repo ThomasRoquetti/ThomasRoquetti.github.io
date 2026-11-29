@@ -224,19 +224,23 @@ body {
   fill: none;
   stroke: var(--radiant);
   stroke-width: 2;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
+  stroke-linecap: round;
   filter: drop-shadow(0 0 4px var(--radiant));
   opacity: 0;
 }
-.link.is-tracing .trace rect { animation: trace 0.7s ease-in-out forwards; }
-.link.is-lit .trace rect { stroke-dashoffset: 0; opacity: 1; }
+/* Beam: a short comet (¼ of the border) runs one lap; no fixed start point to look cut off */
+.trace .beam { stroke-dasharray: 0.25 0.75; stroke-dashoffset: 0.25; }
+/* Ring: the full outline brightens behind the comet as it goes round */
+.link.is-tracing .trace .ring { animation: ring-in 0.7s ease-in forwards; }
+.link.is-tracing .trace .beam { animation: comet 0.7s ease-in-out forwards; }
+.link.is-lit .trace .ring { opacity: 1; }
 .link.is-lit { animation: lit 0.5s ease-out; }
 
 .foot { margin-top: 2.5rem; font-size: 0.85rem; color: var(--muted); }
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-@keyframes trace { from { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes comet { 0% { opacity: 1; } 90% { opacity: 1; } to { stroke-dashoffset: -0.75; opacity: 0; } }
+@keyframes ring-in { to { opacity: 1; } }
 @keyframes lit {
   50% { box-shadow: 0 0 18px 2px var(--radiant), 0 0 48px rgb(57 255 122 / 0.45), inset 0 0 18px rgb(57 255 122 / 0.25); }
 }

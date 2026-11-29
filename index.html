@@ -127,7 +127,7 @@
   </main>
 
   <script>
-    const TRACE_SVG = '<svg class="trace" aria-hidden="true"><rect pathLength="1"/></svg>';
+    const TRACE_SVG = '<svg class="trace" aria-hidden="true"><rect class="ring" pathLength="1"/><rect class="beam" pathLength="1"/></svg>';
     const prefersReducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const openTarget = (link) => {
@@ -140,7 +140,7 @@
     const playTraceThenOpen = (link) => {
       if (link.classList.contains("is-tracing") || link.classList.contains("is-lit")) return;
       if (prefersReducedMotion) return openTarget(link);
-      const outline = link.querySelector(".trace rect");
+      const outline = link.querySelector(".trace .beam");
       link.classList.add("is-tracing");
       outline.addEventListener("animationend", () => {
         link.classList.replace("is-tracing", "is-lit");
